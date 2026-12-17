@@ -79,7 +79,49 @@ State rules:
 - `Building` while work is in progress or any check is failing.
 - `Live` only when the app is deployed, the Pages view works, and unit, end-to-end, and smoke tests are all green.
 
-## 8. Rules for this repository
+## 8. Post-Build Handoff & Completion
+
+After Antigravity creates and pushes the new one-word app repository, an automated watcher finishes the app: it enables and verifies GitHub Pages, wires up and deploys the Cloudflare resources, and keeps [`PROJECTS.md`](PROJECTS.md) up to date. Leave the repository ready for that handoff as described below.
+
+### 8.1 Detection marker
+
+Every app repository built from Atelier MUST include a small `.atelier.json` file at the repository root so the watcher can detect it reliably:
+
+```json
+{
+  "spec": "maximusmaximus/atelier",
+  "brief": "research/YYYY-MM-DD-<name>.md",
+  "project": "<name>"
+}
+```
+
+| Field | Value |
+| --- | --- |
+| `spec` | Always `maximusmaximus/atelier` |
+| `brief` | Path of the daily brief the app was built from |
+| `project` | The one-word app name, the same as the repository name |
+
+The app `README.md` MUST also link to <https://github.com/maximusmaximus/atelier>. Do not put personal information, secrets, or local paths in `.atelier.json`.
+
+### 8.2 Ready-to-wire deliverables
+
+Antigravity MUST leave these in the app repository so the app can be finished without rewriting app code:
+
+1. **GitHub Pages.** A working Pages workflow (`.github/workflows/pages.yml` or equivalent) and a static or demo build, so GitHub Pages can be enabled and verified at `https://<owner>.github.io/<repo>/`.
+2. **Cloudflare configuration.** Complete configuration (`wrangler.jsonc` or `wrangler.toml`) with preview, staging, and production environments; a provisioning script or a clear resource manifest listing the Workers, D1 databases, R2 buckets, KV namespaces, Turnstile widgets, secrets, and variables the app needs; and GitHub Actions workflows for deployment and tests (`deploy.yml` and `ci.yml`, or equivalent). Placeholders for resource IDs are fine; secret values MUST NOT be committed.
+3. **Passing tests.** Unit, end-to-end, and smoke tests that pass, never weakened or skipped.
+
+### 8.3 Automated completion and tracking
+
+1. When the new repository is pushed, the watcher detects it by its `.atelier.json` marker and its README link to Atelier.
+2. It enables the GitHub Pages workflow as the Pages source and verifies that the Pages URL returns HTTP 200 and loads the app.
+3. It provisions and wires up the required Cloudflare resources, secrets, and variables, then deploys. If a credential or token is missing, it flags exactly what is missing instead of guessing or weakening any check.
+4. It verifies the live checks (`/healthz`, a sample share page, and a sample OG image returning HTTP 200) and confirms that CI is green.
+5. It updates [`PROJECTS.md`](PROJECTS.md) in `maximusmaximus/atelier`: the state is `Building` while wiring is in progress or blocked, and `Live` only once everything is verified.
+
+The state rules in section 7 still apply.
+
+## 9. Rules for this repository
 
 - This repository holds specifications, research, and tracking only. Do not add application code to it.
 - Do not enable GitHub Pages on this repository.

@@ -31,6 +31,8 @@ It has three jobs:
 
 [`AGENTS.md`](AGENTS.md) has the full step-by-step guide.
 
+Newly pushed repositories built from [`AGENTS.md`](AGENTS.md) are watched automatically for completion: the watcher finishes and verifies their GitHub Pages view, wires up and deploys the required Cloudflare resources, secrets, and variables, and updates the status in [`PROJECTS.md`](PROJECTS.md). See [Post-Build Handoff & Completion](AGENTS.md#8-post-build-handoff--completion).
+
 ## Repository rules
 
 - This repository holds specifications, research, and tracking only. It has no application code.
