@@ -1,0 +1,25 @@
+# Daily Research
+
+This folder holds one brief per day. Each brief turns ideas from the day's Top Product Research list into one concrete art, music, or design app concept that follows [`../SPEC.md`](../SPEC.md).
+
+## Daily workflow
+
+1. **Review the day's list.** Read the repos on that day's Top Product Research list.
+2. **Choose inspirations.** Pick **two or more** repos whose ideas can combine into an art, music, or design experience. Prefer creative repos. When a chosen repo is a tool, say which interaction idea it contributes.
+3. **Check licenses.** Record each inspiration repo's license. If a repo has no license, credit it and note that its idea must be rebuilt from its public description only. Never copy code.
+4. **Write the brief.** Copy [`TEMPLATE.md`](TEMPLATE.md) to `research/YYYY-MM-DD-<oneword>.md`, where `<oneword>` is the app's one-word name (lowercase, no hyphens, no numbers). Fill in every section.
+5. **Link inspirations.** Include an **Inspired by** section with a direct GitHub link to each inspiration repo.
+6. **Update the tracker.** Add a row to [`../PROJECTS.md`](../PROJECTS.md) in state `Research`.
+7. **Check.** Run `node scripts/check.mjs`, then commit.
+
+## Naming
+
+```
+research/2026-12-18-example.md
+         ^^^^^^^^^^ ^^^^^^^
+         date       one-word app name
+```
+
+## Entries
+
+_No entries yet. Daily entries begin with the next research run._

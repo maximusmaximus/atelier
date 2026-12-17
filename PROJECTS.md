@@ -1,0 +1,28 @@
+# Projects
+
+This page tracks every daily research brief and every project built from [`SPEC.md`](SPEC.md).
+
+## States
+
+| State | Meaning |
+| --- | --- |
+| `Research` | The daily brief is logged, and no build has started. |
+| `Building` | The app repository is in progress, or a check is not yet green. |
+| `Live` | The app is deployed, its Pages view works, and unit, end-to-end, and smoke tests are all green. |
+| `Paused` | Work has stopped for now and may resume. |
+| `Archived` | The project is no longer maintained. |
+
+## Tracker
+
+| Date | Project | Research Brief | Inspired By | App Repo | Live / Pages | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| _No entries yet_ | | | | | | |
+
+Daily entries begin with the next research run. Each new brief adds a row in state `Research`, and the row is updated as the app is built and deployed.
+
+## How to update this page
+
+1. When a daily brief is added to [`research/`](research/README.md), add a row with the date, the project name, a link to the brief, links to the inspiration repos, and state `Research`.
+2. When an app repository is created, add its link and set the state to `Building`.
+3. When the app is deployed and all tests are green, add the live and Pages links and set the state to `Live`.
+4. Run `node scripts/check.mjs` after editing.
