@@ -16,9 +16,9 @@ This page tracks every daily research brief and every project built from [`SPEC.
 
 | Date | Project | Research Brief | Inspired By | App Repo | Live / Pages | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| _No entries yet_ | | | | | | |
+| 2026-12-18 | Tessera | [research/2026-12-18-tessera.md](research/2026-12-18-tessera.md) | [nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-scene-craft), [pixel-barista](https://github.com/cayden970207/pixel-barista), [gamedev-craft](https://github.com/ndragun92/gamedev-craft) | — | — | Research |
 
-Daily entries begin with the next research run. Each new brief adds a row in state `Research`, and the row is updated as the app is built and deployed.
+Each new brief adds a row in state `Research`, and the row is updated as the app is built and deployed.
 
 ## How to update this page
 
