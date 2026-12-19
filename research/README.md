@@ -25,3 +25,4 @@ research/2026-12-18-example.md
 | Date | Project | Brief | Inspired By |
 | --- | --- | --- | --- |
 | 2026-12-18 | Tessera | [2026-12-18-tessera.md](2026-12-18-tessera.md) | [nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-scene-craft), [pixel-barista](https://github.com/cayden970207/pixel-barista), [gamedev-craft](https://github.com/ndragun92/gamedev-craft) |
+| 2026-12-19 | Quarto | [2026-12-19-quarto.md](2026-12-19-quarto.md) | [PaperDraw](https://github.com/xzx34/PaperDraw), [LoomNano](https://github.com/kaicianflone/LoomNano), [AnyDive](https://github.com/jd-opensource/AnyDive) |
