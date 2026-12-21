@@ -19,6 +19,7 @@ This page tracks every daily research brief and every project built from [`SPEC.
 | 2026-12-18 | Tessera | [research/2026-12-18-tessera.md](research/2026-12-18-tessera.md) | [nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-scene-craft), [pixel-barista](https://github.com/cayden970207/pixel-barista), [gamedev-craft](https://github.com/ndragun92/gamedev-craft) | — | — | Research |
 | 2026-12-19 | Quarto | [research/2026-12-19-quarto.md](research/2026-12-19-quarto.md) | [PaperDraw](https://github.com/xzx34/PaperDraw), [LoomNano](https://github.com/kaicianflone/LoomNano), [AnyDive](https://github.com/jd-opensource/AnyDive) | — | — | Research |
 | 2026-12-20 | Stanza | [research/2026-12-20-stanza.md](research/2026-12-20-stanza.md) | [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive), [hinge-skillAll](https://github.com/deonmenezes/hinge-skillAll), [Lachesis](https://github.com/builtin-pb/Lachesis) | — | — | Research |
+| 2026-12-21 | Plinth | [research/2026-12-21-plinth.md](research/2026-12-21-plinth.md) | [bob](https://github.com/Bndrwe/bob), [pretrain-index](https://github.com/Sudhendra/pretrain-index) | — | — | Research |
 
 Each new brief adds a row in state `Research`, and the row is updated as the app is built and deployed.
 
