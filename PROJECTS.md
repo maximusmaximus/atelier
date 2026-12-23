@@ -21,6 +21,7 @@ This page tracks every daily research brief and every project built from [`SPEC.
 | 2026-12-20 | Stanza | [research/2026-12-20-stanza.md](research/2026-12-20-stanza.md) | [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive), [hinge-skillAll](https://github.com/deonmenezes/hinge-skillAll), [Lachesis](https://github.com/builtin-pb/Lachesis) | — | — | Research |
 | 2026-12-21 | Plinth | [research/2026-12-21-plinth.md](research/2026-12-21-plinth.md) | [bob](https://github.com/Bndrwe/bob), [pretrain-index](https://github.com/Sudhendra/pretrain-index) | — | — | Research |
 | 2026-12-22 | Vivarium | [research/2026-12-22-vivarium.md](research/2026-12-22-vivarium.md) | [Project-Genesis](https://github.com/musadosmeme/Project-Genesis), [developer-spotlight](https://github.com/OpenSourceAds/developer-spotlight) | — | — | Research |
+| 2026-12-23 | Cadence | [research/2026-12-23-cadence.md](research/2026-12-23-cadence.md) | [slopsans](https://github.com/context-dot-dev/slopsans), [Harmonic-Reasoning](https://github.com/houlong-xiong/Harmonic-Reasoning), [UMI-GT](https://github.com/Xin200203/UMI-GT) | — | — | Research |
 
 Each new brief adds a row in state `Research`, and the row is updated as the app is built and deployed.
 

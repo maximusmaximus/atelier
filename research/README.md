@@ -29,3 +29,4 @@ research/2026-12-18-example.md
 | 2026-12-20 | Stanza | [2026-12-20-stanza.md](2026-12-20-stanza.md) | [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive), [hinge-skillAll](https://github.com/deonmenezes/hinge-skillAll), [Lachesis](https://github.com/builtin-pb/Lachesis) |
 | 2026-12-21 | Plinth | [2026-12-21-plinth.md](2026-12-21-plinth.md) | [bob](https://github.com/Bndrwe/bob), [pretrain-index](https://github.com/Sudhendra/pretrain-index) |
 | 2026-12-22 | Vivarium | [2026-12-22-vivarium.md](2026-12-22-vivarium.md) | [Project-Genesis](https://github.com/musadosmeme/Project-Genesis), [developer-spotlight](https://github.com/OpenSourceAds/developer-spotlight) |
+| 2026-12-23 | Cadence | [2026-12-23-cadence.md](2026-12-23-cadence.md) | [slopsans](https://github.com/context-dot-dev/slopsans), [Harmonic-Reasoning](https://github.com/houlong-xiong/Harmonic-Reasoning), [UMI-GT](https://github.com/Xin200203/UMI-GT) |
