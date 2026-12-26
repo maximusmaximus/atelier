@@ -24,6 +24,7 @@ This page tracks every daily research brief and every project built from [`SPEC.
 | 2026-12-23 | Cadence | [research/2026-12-23-cadence.md](research/2026-12-23-cadence.md) | [slopsans](https://github.com/context-dot-dev/slopsans), [Harmonic-Reasoning](https://github.com/houlong-xiong/Harmonic-Reasoning), [UMI-GT](https://github.com/Xin200203/UMI-GT) | — | — | Research |
 | 2026-12-24 | Torque | [research/2026-12-24-torque.md](research/2026-12-24-torque.md) | [firing-order](https://github.com/Meenic/firing-order), [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor) | — | — | Research |
 | 2026-12-25 | Maquette | [research/2026-12-25-maquette.md](research/2026-12-25-maquette.md) | [PixRenderer](https://github.com/Enderfga/PixRenderer), [ai-ugc-realism-skill](https://github.com/ESRHENG/ai-ugc-realism-skill) | — | — | Research |
+| 2026-12-26 | Plume | [research/2026-12-26-plume.md](research/2026-12-26-plume.md) | [mesh-2-hair](https://github.com/vibegameengine/mesh-2-hair), [localdive](https://github.com/EschatiaLabs/localdive), [matter](https://github.com/current/matter) | — | — | Research |
 
 Each new brief adds a row in state `Research`, and the row is updated as the app is built and deployed.
 
