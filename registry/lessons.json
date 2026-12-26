@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-26T23:51:00Z",
+  "updatedAt": "2026-12-26T23:57:25Z",
   "lessons": [
     {
       "id": "L-001",
@@ -79,6 +79,16 @@
       "symptom": "Unit-only checks miss mobile horizontal overflow, keyboard focus traps, and WCAG 2.2 AA violations.",
       "fix": "Include Playwright E2E (390x844, 820x1180, 1440x900) + axe-core + 'i' popover Escape test + reduced-motion logo check in atelierkit and every app.",
       "enforcedBy": "tests/e2e/app.spec.mjs + .github/workflows/ci.yml",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-009",
+      "date": "2026-12-26",
+      "category": "e2e-isolation",
+      "symptom": "Playwright reuseExistingServer=true silently attached to an unrelated Vite preview server on port 4173.",
+      "fix": "Always set reuseExistingServer: false and a dedicated per-app port (4181+) in playwright.config.mjs.",
+      "enforcedBy": "playwright.config.mjs",
       "occurrences": 1,
       "status": "mitigated"
     }
