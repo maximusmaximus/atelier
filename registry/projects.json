@@ -3,9 +3,9 @@
   "specRepo": "maximusmaximus/atelier",
   "templateRepo": "https://github.com/maximusmaximus/atelierkit",
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
-  "hubWorkerUrl": null,
-  "hubMcpUrl": null,
-  "updatedAt": "2026-12-26T23:30:00Z",
+  "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
+  "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
+  "updatedAt": "2026-12-26T23:35:17Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -14,9 +14,21 @@
       "summary": "2:1 isometric pixel diorama studio with greybox sculpting, 2.5D water, and craft-audit lens.",
       "brief": "research/2026-12-18-tessera.md",
       "inspiredBy": [
-        { "name": "nb3-pixel-scene-craft", "url": "https://github.com/cayden970207/nb3-pixel-scene-craft", "license": "CC0-1.0 + MIT" },
-        { "name": "pixel-barista", "url": "https://github.com/cayden970207/pixel-barista", "license": "CC0-1.0 + MIT" },
-        { "name": "gamedev-craft", "url": "https://github.com/ndragun92/gamedev-craft", "license": "MIT" }
+        {
+          "name": "nb3-pixel-scene-craft",
+          "url": "https://github.com/cayden970207/nb3-pixel-scene-craft",
+          "license": "CC0-1.0 + MIT"
+        },
+        {
+          "name": "pixel-barista",
+          "url": "https://github.com/cayden970207/pixel-barista",
+          "license": "CC0-1.0 + MIT"
+        },
+        {
+          "name": "gamedev-craft",
+          "url": "https://github.com/ndragun92/gamedev-craft",
+          "license": "MIT"
+        }
       ],
       "wave": 1,
       "state": "Research",
@@ -40,9 +52,21 @@
       "summary": "4-up generative print-plate studio with prefix-switched grammars, interruptible plotter, and proofread lens.",
       "brief": "research/2026-12-19-quarto.md",
       "inspiredBy": [
-        { "name": "PaperDraw", "url": "https://github.com/xzx34/PaperDraw", "license": "Apache-2.0" },
-        { "name": "LoomNano", "url": "https://github.com/kaicianflone/LoomNano", "license": "Apache-2.0" },
-        { "name": "AnyDive", "url": "https://github.com/jd-opensource/AnyDive", "license": "Apache-2.0" }
+        {
+          "name": "PaperDraw",
+          "url": "https://github.com/xzx34/PaperDraw",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "LoomNano",
+          "url": "https://github.com/kaicianflone/LoomNano",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "AnyDive",
+          "url": "https://github.com/jd-opensource/AnyDive",
+          "license": "Apache-2.0"
+        }
       ],
       "wave": 1,
       "state": "Queued",
@@ -66,9 +90,21 @@
       "summary": "Visual-poetry and typographic-poster studio with look-decide-act companion and layout proof engine.",
       "brief": "research/2026-12-20-stanza.md",
       "inspiredBy": [
-        { "name": "NanoSkydive", "url": "https://github.com/TianyuCodings/NanoSkydive", "license": "MIT" },
-        { "name": "hinge-skillAll", "url": "https://github.com/deonmenezes/hinge-skillAll", "license": "None (ideas only)" },
-        { "name": "Lachesis", "url": "https://github.com/builtin-pb/Lachesis", "license": "Apache-2.0" }
+        {
+          "name": "NanoSkydive",
+          "url": "https://github.com/TianyuCodings/NanoSkydive",
+          "license": "MIT"
+        },
+        {
+          "name": "hinge-skillAll",
+          "url": "https://github.com/deonmenezes/hinge-skillAll",
+          "license": "None (ideas only)"
+        },
+        {
+          "name": "Lachesis",
+          "url": "https://github.com/builtin-pb/Lachesis",
+          "license": "Apache-2.0"
+        }
       ],
       "wave": 1,
       "state": "Queued",
@@ -92,8 +128,16 @@
       "summary": "3D watertight CSG sculptural still-life studio with typed Look Graph and batch variant grids.",
       "brief": "research/2026-12-21-plinth.md",
       "inspiredBy": [
-        { "name": "bob", "url": "https://github.com/Bndrwe/bob", "license": "MIT" },
-        { "name": "pretrain-index", "url": "https://github.com/Sudhendra/pretrain-index", "license": "CC0-1.0" }
+        {
+          "name": "bob",
+          "url": "https://github.com/Bndrwe/bob",
+          "license": "MIT"
+        },
+        {
+          "name": "pretrain-index",
+          "url": "https://github.com/Sudhendra/pretrain-index",
+          "license": "CC0-1.0"
+        }
       ],
       "wave": 3,
       "state": "Research",
@@ -117,8 +161,16 @@
       "summary": "Generative artificial-life terrarium with pentatonic AudioWorklet ecology and daily specimen exhibition.",
       "brief": "research/2026-12-22-vivarium.md",
       "inspiredBy": [
-        { "name": "Project-Genesis", "url": "https://github.com/musadosmeme/Project-Genesis", "license": "None (ideas only)" },
-        { "name": "developer-spotlight", "url": "https://github.com/OpenSourceAds/developer-spotlight", "license": "MIT" }
+        {
+          "name": "Project-Genesis",
+          "url": "https://github.com/musadosmeme/Project-Genesis",
+          "license": "None (ideas only)"
+        },
+        {
+          "name": "developer-spotlight",
+          "url": "https://github.com/OpenSourceAds/developer-spotlight",
+          "license": "MIT"
+        }
       ],
       "wave": 2,
       "state": "Research",
@@ -142,9 +194,21 @@
       "summary": "Kinetic typography and harmonic sound-poem studio with live contextual rules and IMU baton pairing.",
       "brief": "research/2026-12-23-cadence.md",
       "inspiredBy": [
-        { "name": "slopsans", "url": "https://github.com/context-dot-dev/slopsans", "license": "None (ideas only)" },
-        { "name": "Harmonic-Reasoning", "url": "https://github.com/houlong-xiong/Harmonic-Reasoning", "license": "Apache-2.0" },
-        { "name": "UMI-GT", "url": "https://github.com/Xin200203/UMI-GT", "license": "None (ideas only)" }
+        {
+          "name": "slopsans",
+          "url": "https://github.com/context-dot-dev/slopsans",
+          "license": "None (ideas only)"
+        },
+        {
+          "name": "Harmonic-Reasoning",
+          "url": "https://github.com/houlong-xiong/Harmonic-Reasoning",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "UMI-GT",
+          "url": "https://github.com/Xin200203/UMI-GT",
+          "license": "None (ideas only)"
+        }
       ],
       "wave": 2,
       "state": "Research",
@@ -168,8 +232,16 @@
       "summary": "Sample-free procedural engine AudioWorklet instrument and depth-layered kinetic-reel poster studio.",
       "brief": "research/2026-12-24-torque.md",
       "inspiredBy": [
-        { "name": "firing-order", "url": "https://github.com/Meenic/firing-order", "license": "MIT" },
-        { "name": "kinetic-reel-editor", "url": "https://github.com/aminulzisan/kinetic-reel-editor", "license": "MIT" }
+        {
+          "name": "firing-order",
+          "url": "https://github.com/Meenic/firing-order",
+          "license": "MIT"
+        },
+        {
+          "name": "kinetic-reel-editor",
+          "url": "https://github.com/aminulzisan/kinetic-reel-editor",
+          "license": "MIT"
+        }
       ],
       "wave": 2,
       "state": "Research",
@@ -193,8 +265,16 @@
       "summary": "3D grey-box handheld cinema blocking and live stylized reference-rendering studio.",
       "brief": "research/2026-12-25-maquette.md",
       "inspiredBy": [
-        { "name": "PixRenderer", "url": "https://github.com/Enderfga/PixRenderer", "license": "Apache-2.0" },
-        { "name": "ai-ugc-realism-skill", "url": "https://github.com/ESRHENG/ai-ugc-realism-skill", "license": "MIT" }
+        {
+          "name": "PixRenderer",
+          "url": "https://github.com/Enderfga/PixRenderer",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "ai-ugc-realism-skill",
+          "url": "https://github.com/ESRHENG/ai-ugc-realism-skill",
+          "license": "MIT"
+        }
       ],
       "wave": 3,
       "state": "Research",
@@ -218,9 +298,21 @@
       "summary": "WebGPU/TSL 3D kinetic strand and groom sculpture studio with breath-wind and variations queue.",
       "brief": "research/2026-12-26-plume.md",
       "inspiredBy": [
-        { "name": "mesh-2-hair", "url": "https://github.com/vibegameengine/mesh-2-hair", "license": "MIT" },
-        { "name": "localdive", "url": "https://github.com/EschatiaLabs/localdive", "license": "Apache-2.0" },
-        { "name": "matter", "url": "https://github.com/current/matter", "license": "MIT" }
+        {
+          "name": "mesh-2-hair",
+          "url": "https://github.com/vibegameengine/mesh-2-hair",
+          "license": "MIT"
+        },
+        {
+          "name": "localdive",
+          "url": "https://github.com/EschatiaLabs/localdive",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "matter",
+          "url": "https://github.com/current/matter",
+          "license": "MIT"
+        }
       ],
       "wave": 3,
       "state": "Research",

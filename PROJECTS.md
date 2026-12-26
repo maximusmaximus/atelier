@@ -3,7 +3,7 @@
 This page is auto-generated from [`registry/projects.json`](registry/projects.json) via `node scripts/hub.mjs sync`.
 Do not edit the tracker table by hand; update state through `node scripts/hub.mjs set` or the `Manage Project` GitHub Action.
 
-Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelierkit) · [Hub Worker (atelierhub)](https://github.com/maximusmaximus/atelierhub) · [Registry JSON](registry/projects.json)
+Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelierkit) · [Hub Worker (atelierhub)](https://github.com/maximusmaximus/atelierhub) · [Hub MCP](https://atelierhub.maxinfeld-artshow.workers.dev/mcp) · [Registry JSON](registry/projects.json)
 
 ## Summary
 
