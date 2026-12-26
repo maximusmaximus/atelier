@@ -1,0 +1,116 @@
+name: Manage Project
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "One-word project slug (e.g. stanza)"
+        required: true
+        type: string
+      state:
+        description: "New state"
+        required: false
+        type: choice
+        options: ["", "Research", "Queued", "Building", "Live", "Degraded", "Paused", "Archived"]
+        default: ""
+      action:
+        description: "Desired action"
+        required: false
+        type: choice
+        options: ["", "build", "rebuild", "pause", "archive", "none"]
+        default: ""
+      repo_url:
+        required: false
+        type: string
+        default: ""
+      pages_url:
+        required: false
+        type: string
+        default: ""
+      live_url:
+        required: false
+        type: string
+        default: ""
+      mcp_url:
+        required: false
+        type: string
+        default: ""
+      ci_url:
+        required: false
+        type: string
+        default: ""
+      build_model:
+        required: false
+        type: string
+        default: ""
+      notes:
+        required: false
+        type: string
+        default: ""
+  repository_dispatch:
+    types: [atelier_project_update]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply state update via hub.mjs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IN_PROJECT: ${{ inputs.project }}
+          IN_STATE: ${{ inputs.state }}
+          IN_ACTION: ${{ inputs.action }}
+          IN_REPO: ${{ inputs.repo_url }}
+          IN_PAGES: ${{ inputs.pages_url }}
+          IN_LIVE: ${{ inputs.live_url }}
+          IN_MCP: ${{ inputs.mcp_url }}
+          IN_CI: ${{ inputs.ci_url }}
+          IN_MODEL: ${{ inputs.build_model }}
+          IN_NOTES: ${{ inputs.notes }}
+          DISPATCH_JSON: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const payload = process.env.EVENT_NAME === "repository_dispatch"
+              ? JSON.parse(process.env.DISPATCH_JSON || "{}")
+              : {
+                  project: process.env.IN_PROJECT,
+                  state: process.env.IN_STATE,
+                  action: process.env.IN_ACTION,
+                  repo: process.env.IN_REPO,
+                  pages: process.env.IN_PAGES,
+                  live: process.env.IN_LIVE,
+                  mcp: process.env.IN_MCP,
+                  ci: process.env.IN_CI,
+                  model: process.env.IN_MODEL,
+                  notes: process.env.IN_NOTES,
+                };
+            if (!payload.project) throw new Error("Missing project slug");
+            const args = ["scripts/hub.mjs", "set", "--project", payload.project];
+            for (const key of ["state", "action", "repo", "pages", "live", "mcp", "llms", "ci", "model", "week", "verified", "notes"]) {
+              if (payload[key]) args.push(`--${key}`, String(payload[key]));
+            }
+            execFileSync("node", args, { stdio: "inherit" });
+          '
+      - name: Validate repository checks
+        run: |
+          node scripts/check.mjs
+          node scripts/hub.mjs check
+      - name: Commit updated state if changed
+        run: |
+          if git diff --quiet registry/projects.json PROJECTS.md; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/projects.json PROJECTS.md
+          git commit -m "chore(hub): update project state from manage-project workflow"
+          git push origin main

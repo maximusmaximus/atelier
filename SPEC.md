@@ -175,6 +175,29 @@ Daily briefs in [`research/`](research/README.md) describe *what* an app does. T
 - A hygiene scan in CI finds no personal information, secrets, device names, or local paths.
 - `PROJECTS.md` lists the app with the correct state.
 
+## 14. Agentic & MCP Tooling
+
+- **MCP-1** Every built app MUST expose a Remote Streamable HTTP MCP endpoint at `POST /mcp` on its Cloudflare Worker (plus `GET /.well-known/mcp.json`) using JSON-RPC 2.0, with zero authentication required for read and pure-compute tools and scoped Bearer auth or strict rate limits for draft writes.
+- **MCP-2** Every built app MUST ship a zero-dependency local stdio MCP wrapper (`scripts/mcp-stdio.mjs`) wrapping its pure domain engine for offline agent workflows.
+- **MCP-3** Every built app MUST publish `llms.txt`, `server.json`, `glama.json`, `gemini-extension.json`, `AGENTS.md` (bounded under `agents-md-kit` rules), and `GEMINI.md` linking back to `maximusmaximus/atelier` and the app's MCP endpoint.
+- **MCP-4** Every MCP tool MUST provide explicit JSON Schemas, safe payload limits, deterministic errors, and domain-specific operations from the brief (in addition to core `info`, `list_presets`, `validate_recipe`, `create_draft`, and `export_spec`).
+
+**Acceptance criteria**
+- `POST /mcp` responds HTTP 200 to `initialize` and `tools/list` with valid JSON-RPC 2.0 schemas.
+- `scripts/mcp-stdio.mjs` answers `tools/list` and `validate_recipe` locally with zero network access.
+
+## 15. Transparent Agent Identification & Dual-Audience Docs
+
+- **AGENT-1** Identify agent callers strictly from explicit, opt-in signals (paths `/mcp`, `/.well-known/mcp.json`, `/llms.txt`, `/api/v1/*`; headers `X-Atelier-Actor: agent`, `X-Agent-Client`, `Accept: text/markdown` or `application/json`; known harness `User-Agent` prefixes; or `Authorization: Bearer`). Never fingerprint human browsers.
+- **AGENT-2** HTML responses (`/` and `/s/<id>`) MUST include `<link rel="mcp" href="/mcp">` and `<link rel="alternate" type="text/markdown" href="/llms.txt">`.
+- **AGENT-3** `/` and `/s/<id>` MUST honor `Accept: text/markdown` and `Accept: application/json` content negotiation, returning clean structured summaries and available MCP tool names instead of raw HTML.
+- **AGENT-4** Every built app `README.md` MUST include clear **For Humans** and **For AI Agents (MCP & CLI)** sections with copy-paste MCP configs (Antigravity, Gemini CLI, Cursor, Claude Desktop), a `curl` test command, and stdio invocation.
+- **AGENT-5** Record `actor_kind: "agent" | "human"` only as aggregate telemetry or optional remix metadata, disclose it in `/privacy`, and never block or degrade human browser UX.
+
+**Acceptance criteria**
+- Unit and smoke tests verify `actor_kind` classification, HTML discovery links, and `Accept: text/markdown` negotiation.
+- Privacy page discloses explicit agent signal handling and aggregate counters.
+
 ---
 
 ## Requirement summary
@@ -194,3 +217,5 @@ Daily briefs in [`research/`](research/README.md) describe *what* an app does. T
 | Terms, privacy, and cookies | PRIV-1 to PRIV-6 |
 | Testing gates | TEST-1 to TEST-6 |
 | Repository hygiene | HYG-1 to HYG-5 |
+| Agentic & MCP tooling | MCP-1 to MCP-4 |
+| Agent identification & dual docs | AGENT-1 to AGENT-5 |

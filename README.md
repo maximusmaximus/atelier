@@ -12,12 +12,20 @@ It has three jobs:
 
 | File | What it is |
 | --- | --- |
-| [`SPEC.md`](SPEC.md) | The generic application specification, with numbered, testable requirements |
-| [`AGENTS.md`](AGENTS.md) | The build guide for Google Antigravity and other coding agents |
-| [`PROJECTS.md`](PROJECTS.md) | The tracker of daily research and built projects, with their states |
+| [`SPEC.md`](SPEC.md) | The generic application specification, with 15 numbered, testable requirement families (including MCP & agentic tooling) |
+| [`AGENTS.md`](AGENTS.md) | Bounded build guide (`agents-md-kit` aligned) for Google Antigravity and coding agents |
+| [`registry/projects.json`](registry/projects.json) | Machine-readable single source of truth for every project's state, URLs, MCP endpoint, CI run, and build model |
+| [`PROJECTS.md`](PROJECTS.md) | Auto-generated tracker rendered from `registry/projects.json` |
+| [`docs/mcp-standard.md`](docs/mcp-standard.md) | Remote `/mcp`, stdio MCP, discovery files, and transparent `actor_kind` detection |
+| [`docs/ci-cd.md`](docs/ci-cd.md) | GitHub Actions, Cloudflare Workers, Pages, model routing, and secrets matrix |
 | [`research/`](research/README.md) | The daily research archive and its brief template |
 | [`research/TEMPLATE.md`](research/TEMPLATE.md) | The template for each daily brief |
+| [`scripts/hub.mjs`](scripts/hub.mjs) | Hub state CLI (`sync`, `check`, `next`, `set`) |
 | [`scripts/check.mjs`](scripts/check.mjs) | The repository checks that CI runs |
+
+Companion repositories:
+- **[`atelierkit`](https://github.com/maximusmaximus/atelierkit)** — Golden starter template (Cloudflare Worker, `/mcp`, responsive UI, `"i"` rule, GH Pages, CI/CD, tests).
+- **[`atelierhub`](https://github.com/maximusmaximus/atelierhub)** — Read-only Cloudflare Worker exposing live portfolio JSON, `/llms.txt`, and remote `/mcp` over `registry/projects.json`.
 
 ## How to build an app from this repo
 
@@ -31,7 +39,7 @@ It has three jobs:
 
 [`AGENTS.md`](AGENTS.md) has the full step-by-step guide.
 
-Newly pushed repositories built from [`AGENTS.md`](AGENTS.md) are watched automatically for completion: the watcher finishes and verifies their GitHub Pages view, wires up and deploys the required Cloudflare resources, secrets, and variables, and updates the status in [`PROJECTS.md`](PROJECTS.md). See [Post-Build Handoff & Completion](AGENTS.md#8-post-build-handoff--completion).
+Newly pushed repositories built from [`AGENTS.md`](AGENTS.md) are tracked in [`PROJECTS.md`](PROJECTS.md) (generated from [`registry/projects.json`](registry/projects.json)): each app includes a `.atelier.json` marker, a working GitHub Pages view, Cloudflare Worker deployment + `/mcp` endpoint, and passing unit, end-to-end, and smoke tests. See [Build Handoff Contract](AGENTS.md#build-handoff-contract-atelierjson) and [CI/CD & Automation](docs/ci-cd.md).
 
 ## Repository rules
 

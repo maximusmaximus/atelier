@@ -69,6 +69,12 @@ What the static or demo view of the built app includes, and what it links to for
 
 Data used and collected, cookies used, and sensor permissions requested.
 
+## MCP Tools and Agentic Access
+
+- **Core MCP tools:** `<project>_info`, `<project>_list_presets`, `<project>_validate_recipe`, `<project>_create_draft`, `<project>_export_spec`.
+- **Domain-specific MCP tools:** list 2–3 brief-specific tools for AI agents.
+- **Discovery & negotiation:** `/mcp`, `/.well-known/mcp.json`, `/llms.txt`, `server.json`, `glama.json`, `gemini-extension.json`, and `Accept: text/markdown` / `application/json`.
+
 ## Test Plan
 
 | Gate | Covers |

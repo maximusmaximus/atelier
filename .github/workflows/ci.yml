@@ -16,5 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Run repository checks
         run: node scripts/check.mjs
+      - name: Verify registry and PROJECTS.md parity
+        run: node scripts/hub.mjs check
+      - name: Verify AGENTS.md hygiene (agents-md-kit)
+        run: python3 scripts/check_agents_hygiene.py --strict-headroom --no-placeholders

@@ -1,0 +1,18 @@
+{
+  "agents_file": "AGENTS.md",
+  "max_bytes": 24000,
+  "warn_bytes": 20000,
+  "doc_roots": [
+    "AGENTS.md",
+    "README.md",
+    "SPEC.md",
+    "PROJECTS.md",
+    "docs",
+    ".github"
+  ],
+  "review_instructions_file": ".github/instructions/code-review.instructions.md",
+  "check_whitespace": true,
+  "enforce_lf": true,
+  "check_symbol_refs": true,
+  "allow_placeholders": false
+}

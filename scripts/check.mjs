@@ -17,6 +17,11 @@ const required = [
   "PROJECTS.md",
   "research/README.md",
   "research/TEMPLATE.md",
+  "registry/projects.json",
+  "schema/projects.schema.json",
+  "scripts/hub.mjs",
+  "docs/mcp-standard.md",
+  "docs/ci-cd.md",
 ];
 for (const f of required) {
   if (!existsSync(join(root, f))) fail(`Missing required file: ${f}`);

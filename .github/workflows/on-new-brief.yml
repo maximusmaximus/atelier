@@ -1,0 +1,55 @@
+name: On New Research Brief
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync new research briefs into registry and PROJECTS.md
+        id: sync
+        run: |
+          out="$(node scripts/hub.mjs sync)"
+          echo "result=$out" >> "$GITHUB_OUTPUT"
+          echo "Synced: $out"
+      - name: Commit updated registry and PROJECTS.md if changed
+        id: commit
+        run: |
+          if git diff --quiet registry/projects.json PROJECTS.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/projects.json PROJECTS.md
+          git commit -m "chore(hub): auto-register new research brief and sync PROJECTS.md"
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open tracking issue for newly discovered briefs
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_JSON: ${{ steps.sync.outputs.result }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const data = JSON.parse(process.env.SYNC_JSON || "{}");
+            for (const proj of (data.added || [])) {
+              const title = `Build Atelier app: ${proj}`;
+              const body = `New research brief auto-registered in \`registry/projects.json\` and queued FIFO for build via Gemini on Antigravity (\`agentic-model-matrix\` Stage 5).\n\n- Next step: run the local FIFO builder or wait for the scheduled \`Daily Atelier Project Build\` run.\n- Tracker: \`PROJECTS.md\``;
+              execFileSync("gh", ["issue", "create", "--title", title, "--body", body, "--label", "atelier:queued"], { stdio: "inherit" });
+            }
+          ' || echo "Label atelier:queued may need one-time creation; registry commit succeeded."

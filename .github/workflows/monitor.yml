@@ -1,0 +1,122 @@
+name: Monitor Live Atelier Apps
+
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe Live, Building, and Degraded apps
+        id: probe
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { execFileSync } = require("node:child_process");
+
+            async function checkUrl(url, init) {
+              try {
+                const res = await fetch(url, { signal: AbortSignal.timeout(12000), ...init });
+                return { ok: res.ok, status: res.status, ct: res.headers.get("content-type") || "", text: await res.text() };
+              } catch (err) {
+                return { ok: false, status: 0, ct: "", text: String(err) };
+              }
+            }
+
+            (async () => {
+              const regPath = path.resolve("registry/projects.json");
+              const reg = JSON.parse(fs.readFileSync(regPath, "utf8"));
+              const now = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+              const failures = [];
+              let changed = false;
+
+              for (const p of reg.projects) {
+                if (!["Live", "Degraded"].includes(p.state)) continue;
+                const checks = [];
+                if (p.pagesUrl) {
+                  const r = await checkUrl(p.pagesUrl);
+                  checks.push(["pages", r.ok, r.status]);
+                }
+                if (p.liveUrl) {
+                  const base = p.liveUrl.replace(/\/$/, "");
+                  const h = await checkUrl(base + "/healthz");
+                  checks.push(["healthz", h.ok, h.status]);
+                  const s = await checkUrl(base + (p.smokePath || "/s/starter"));
+                  checks.push(["share", s.ok && s.text.includes("og:image"), s.status]);
+                  const l = await checkUrl(base + "/llms.txt");
+                  checks.push(["llms", l.ok, l.status]);
+                  try {
+                    const ogRes = await fetch(base + "/og/starter.png", { signal: AbortSignal.timeout(12000) });
+                    const buf = Buffer.from(await ogRes.arrayBuffer());
+                    const isPng = ogRes.ok && buf.length >= 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf.readUInt32BE(16) === 1200 && buf.readUInt32BE(20) === 630;
+                    checks.push(["og_png_1200x630", isPng, ogRes.status]);
+                  } catch {
+                    checks.push(["og_png_1200x630", false, 0]);
+                  }
+                }
+                if (p.mcpUrl) {
+                  const m = await checkUrl(p.mcpUrl, {
+                    method: "POST",
+                    headers: { "content-type": "application/json", "x-atelier-actor": "agent", "x-agent-client": "atelier-monitor" },
+                    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })
+                  });
+                  checks.push(["mcp_tools", m.ok && m.text.includes("\"tools\""), m.status]);
+                }
+                const allOk = checks.length > 0 && checks.every((c) => c[1]);
+                const summary = checks.map(([k, ok, st]) => `${k}:${ok ? "ok" : "FAIL(" + st + ")"}`).join(" ");
+                if (allOk) {
+                  if (p.state === "Degraded") changed = true;
+                  p.state = "Live";
+                  p.lastVerified = now;
+                  p.notes = `Monitor ok (${summary}).`;
+                } else {
+                  failures.push({ project: p.project, summary });
+                  if (p.state === "Live") {
+                    p.state = "Degraded";
+                    changed = true;
+                  }
+                  p.notes = `Monitor failure (${summary}).`;
+                }
+                console.log(p.project, p.state, summary);
+              }
+
+              if (changed) {
+                reg.updatedAt = now;
+                fs.writeFileSync(regPath, JSON.stringify(reg, null, 2) + "\n", "utf8");
+                execFileSync("node", ["scripts/hub.mjs", "sync", "--write"], { stdio: "inherit" });
+              }
+              fs.writeFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\nfailures=${JSON.stringify(failures)}\n`, { flag: "a" });
+            })();
+          '
+      - name: Commit health update if state changed
+        if: steps.probe.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/projects.json PROJECTS.md
+          git commit -m "chore(monitor): update live health status in PROJECTS.md"
+          git push origin main
+      - name: Open issue on newly degraded apps
+        if: steps.probe.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FAILURES_JSON: ${{ steps.probe.outputs.failures }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const failures = JSON.parse(process.env.FAILURES_JSON || "[]");
+            for (const f of failures) {
+              execFileSync("gh", ["issue", "create", "--title", `Degraded Atelier app: ${f.project}`, "--body", `Daily monitor detected failing checks for \`${f.project}\`:\n\n\`${f.summary}\``], { stdio: "inherit" });
+            }
+          '
