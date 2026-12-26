@@ -25,7 +25,8 @@ Owning reference for building, deploying, and monitoring Atelier apps across Git
 | `ci.yml` | push / PR | Runs `node scripts/check.mjs`, `node scripts/hub.mjs check`, and `check_agents_hygiene.py --strict-headroom --no-placeholders` |
 | `on-new-brief.yml` | push to `research/*.md` | Runs `node scripts/hub.mjs sync`, commits updated `registry/projects.json` + `PROJECTS.md`, and opens a labeled `atelier:queued` issue for each new brief |
 | `manage-project.yml` | `workflow_dispatch` / `repository_dispatch` (`atelier_project_update`) | Updates a project's state/URLs/CI/model/action via `scripts/hub.mjs set` and validates parity |
-| `monitor.yml` | daily cron + manual | Probes every `Live`, `Building`, and `Degraded` project's GH Pages URL, `/healthz`, `/s/starter`, `/og/starter.png` (1200×630 PNG), `/mcp` (`tools/list`), and `/llms.txt`; updates `PROJECTS.md` and marks broken `Live` apps `Degraded` with an alert issue |
+| `monitor.yml` | daily cron + manual | Probes every `Live`, `Building`, and `Degraded` project's GH Pages URL, `/healthz`, `/s/starter`, `/og/starter.png` (1200×630 PNG), `/mcp` (`tools/list`), and `/llms.txt`; updates `PROJECTS.md`, marks broken `Live` apps `Degraded`, opens an issue, and alerts `@hermesra_bot` |
+| `daily-digest.yml` | daily cron + manual | Sends daily `@hermesra_bot` digest (live counts, direct GitHub + GH Pages + MCP links, queue, build runs, recent lessons) via `scripts/notify-hermesra.mjs` |
 
 ## 4. App Workflows (Inherited from `atelierkit`)
 

@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRY_PATH = join(root, "registry", "projects.json");
+const LESSONS_PATH = join(root, "registry", "lessons.json");
+const BUILDS_PATH = join(root, "registry", "builds.json");
+const LESSONS_MD_PATH = join(root, "docs", "lessons-learned.md");
 const PROJECTS_MD_PATH = join(root, "PROJECTS.md");
 const RESEARCH_DIR = join(root, "research");
 
@@ -297,6 +300,28 @@ function parseArgs(argv) {
   return out;
 }
 
+export function loadLessons() {
+  if (!existsSync(LESSONS_PATH)) return { schemaVersion: "1.0.0", updatedAt: null, lessons: [] };
+  return JSON.parse(readFileSync(LESSONS_PATH, "utf8"));
+}
+
+export function renderLessonsMarkdown(doc) {
+  const rows = (doc.lessons || []).map(
+    (l) => `| \`${l.id}\` | ${l.date} | \`${l.category}\` | \`${l.status}\` | ${l.symptom} | ${l.fix} | \`${l.enforcedBy}\` |`
+  );
+  return [
+    "# Lessons Learned (Auto-Fed Self-Healing Ledger)",
+    "",
+    "Auto-generated from [`../registry/lessons.json`](../registry/lessons.json) via `node scripts/hub.mjs sync`.",
+    "Every future build reads this ledger before coding so fixed failures never repeat.",
+    "",
+    "| ID | Date | Category | Status | Symptom | Permanent Fix | Enforced By |",
+    "| --- | --- | --- | --- | --- | --- | --- |",
+    ...rows,
+    "",
+  ].join("\n");
+}
+
 function main() {
   const [cmd = "check", ...rest] = process.argv.slice(2);
   const args = parseArgs(rest);
@@ -308,7 +333,63 @@ function main() {
       saveRegistry(data);
     }
     writeFileSync(PROJECTS_MD_PATH, renderProjectsMarkdown(data), "utf8");
-    console.log(JSON.stringify({ ok: true, added, total: data.projects.length }));
+    const lessons = loadLessons();
+    writeFileSync(LESSONS_MD_PATH, renderLessonsMarkdown(lessons), "utf8");
+    console.log(JSON.stringify({ ok: true, added, total: data.projects.length, lessons: lessons.lessons.length }));
+    return;
+  }
+
+  if (cmd === "record-lesson") {
+    const doc = loadLessons();
+    const id = args.id || `L-${String((doc.lessons || []).length + 1).padStart(3, "0")}`;
+    const existing = doc.lessons.find((l) => l.id === id);
+    const today = new Date().toISOString().slice(0, 10);
+    if (existing) {
+      existing.occurrences = (existing.occurrences || 1) + 1;
+      existing.date = today;
+      if (args.fix) existing.fix = String(args.fix);
+      if (args.status) existing.status = String(args.status);
+    } else {
+      doc.lessons.push({
+        id,
+        date: today,
+        category: String(args.category || "general"),
+        symptom: String(args.symptom || "Unspecified issue"),
+        fix: String(args.fix || "Investigate and fix root cause"),
+        enforcedBy: String(args.enforced || "manual"),
+        occurrences: 1,
+        status: String(args.status || "mitigated"),
+      });
+    }
+    doc.updatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    writeFileSync(LESSONS_PATH, JSON.stringify(doc, null, 2) + "\n", "utf8");
+    writeFileSync(LESSONS_MD_PATH, renderLessonsMarkdown(doc), "utf8");
+    console.log(JSON.stringify({ ok: true, id, total: doc.lessons.length }));
+    return;
+  }
+
+  if (cmd === "record-build") {
+    const doc = existsSync(BUILDS_PATH)
+      ? JSON.parse(readFileSync(BUILDS_PATH, "utf8"))
+      : { schemaVersion: "1.0.0", updatedAt: null, builds: [] };
+    doc.builds.push({
+      timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+      project: String(args.project || "unknown"),
+      status: String(args.status || "Building"),
+      buildModel: String(args.model || "unknown"),
+      matrixWeek: String(args.week || "unknown"),
+      attempts: Number(args.attempts || 1),
+      bundleKbGz: args.bundle ? Number(args.bundle) : null,
+      repoUrl: args.repo || null,
+      pagesUrl: args.pages || null,
+      liveUrl: args.live || null,
+      mcpUrl: args.mcp || null,
+      ciUrl: args.ci || null,
+      lessonsLogged: args.lessons ? String(args.lessons).split(",").filter(Boolean) : [],
+    });
+    doc.updatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    writeFileSync(BUILDS_PATH, JSON.stringify(doc, null, 2) + "\n", "utf8");
+    console.log(JSON.stringify({ ok: true, totalBuilds: doc.builds.length }));
     return;
   }
 

@@ -1,0 +1,23 @@
+name: Daily @hermesra_bot Digest
+
+on:
+  schedule:
+    - cron: "30 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Send daily Atelier digest to @hermesra_bot
+        env:
+          HERMESRA_BOT_TOKEN: ${{ secrets.HERMESRA_BOT_TOKEN }}
+          HERMESRA_CHAT_ID: ${{ secrets.HERMESRA_CHAT_ID }}
+        run: node scripts/notify-hermesra.mjs daily

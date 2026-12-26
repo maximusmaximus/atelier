@@ -13,8 +13,8 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Probe Live, Building, and Degraded apps
@@ -118,5 +118,18 @@ jobs:
             const failures = JSON.parse(process.env.FAILURES_JSON || "[]");
             for (const f of failures) {
               execFileSync("gh", ["issue", "create", "--title", `Degraded Atelier app: ${f.project}`, "--body", `Daily monitor detected failing checks for \`${f.project}\`:\n\n\`${f.summary}\``], { stdio: "inherit" });
+            }
+          '
+      - name: Notify @hermesra_bot on newly degraded apps
+        if: steps.probe.outputs.changed == 'true'
+        env:
+          HERMESRA_BOT_TOKEN: ${{ secrets.HERMESRA_BOT_TOKEN }}
+          HERMESRA_CHAT_ID: ${{ secrets.HERMESRA_CHAT_ID }}
+          FAILURES_JSON: ${{ steps.probe.outputs.failures }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            for (const f of JSON.parse(process.env.FAILURES_JSON || "[]")) {
+              execFileSync("node", ["scripts/notify-hermesra.mjs", "alert", "--project", f.project, "--summary", f.summary], { stdio: "inherit" });
             }
           '

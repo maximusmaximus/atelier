@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-26T23:51:00Z",
+  "builds": [
+    {
+      "timestamp": "2026-12-26T23:41:18Z",
+      "project": "stanza",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 2,
+      "bundleKbGz": 5.01,
+      "repoUrl": "https://github.com/maximusmaximus/stanza",
+      "pagesUrl": "https://maximusmaximus.github.io/stanza/",
+      "liveUrl": "https://stanza.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://stanza.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/stanza/actions/runs/52026414761",
+      "lessonsLogged": ["L-005"]
+    },
+    {
+      "timestamp": "2026-12-26T23:41:39Z",
+      "project": "quarto",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 1,
+      "bundleKbGz": 4.93,
+      "repoUrl": "https://github.com/maximusmaximus/quarto",
+      "pagesUrl": "https://maximusmaximus.github.io/quarto/",
+      "liveUrl": "https://quarto.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://quarto.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/quarto/actions/runs/52026451994",
+      "lessonsLogged": []
+    }
+  ]
+}

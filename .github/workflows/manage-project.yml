@@ -57,8 +57,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Apply state update via hub.mjs
@@ -114,3 +114,10 @@ jobs:
           git add registry/projects.json PROJECTS.md
           git commit -m "chore(hub): update project state from manage-project workflow"
           git push origin main
+      - name: Notify @hermesra_bot on Live completion
+        if: inputs.state == 'Live' || github.event.client_payload.state == 'Live'
+        env:
+          HERMESRA_BOT_TOKEN: ${{ secrets.HERMESRA_BOT_TOKEN }}
+          HERMESRA_CHAT_ID: ${{ secrets.HERMESRA_CHAT_ID }}
+          TARGET_PROJECT: ${{ inputs.project || github.event.client_payload.project }}
+        run: node scripts/notify-hermesra.mjs completed --project "$TARGET_PROJECT"

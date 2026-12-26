@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-26T23:51:00Z",
+  "lessons": [
+    {
+      "id": "L-001",
+      "date": "2026-12-26",
+      "category": "ci-actions",
+      "symptom": "GitHub Actions runners warn Node.js 20 is deprecated on checkout@v4, setup-node@v4, upload-pages-artifact@v3, and deploy-pages@v4.",
+      "fix": "Pin actions/checkout@v7, actions/setup-node@v7, actions/setup-python@v7, actions/upload-pages-artifact@v5, and actions/deploy-pages@v5.",
+      "enforcedBy": "atelierkit/.github/workflows/*.yml",
+      "occurrences": 3,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-002",
+      "date": "2026-12-26",
+      "category": "line-endings",
+      "symptom": "Windows CRLF checkouts fail scripts/check_agents_hygiene.py enforce_lf checks.",
+      "fix": "Include .gitattributes with '* text=auto eol=lf' and normalize text files into a variable before writing.",
+      "enforcedBy": ".gitattributes + check_agents_hygiene.py",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-003",
+      "date": "2026-12-26",
+      "category": "tooling-windows",
+      "symptom": "Bare 'python' resolves to WindowsApps Python 3.7 on this host.",
+      "fix": "Always invoke 'py -3.12' in sidecars, scripts, and secret-shield calls on Windows.",
+      "enforcedBy": "daily-atelier-project-build/sidecar.json + build_queue.py",
+      "occurrences": 2,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-004",
+      "date": "2026-12-26",
+      "category": "cloudflare-wrangler",
+      "symptom": "Running wrangler from System32 fails with EACCES writing .wrangler/cache.",
+      "fix": "Always Set-Location/cwd into the project directory before invoking npx wrangler.",
+      "enforcedBy": "build_queue.py + scripts/provision-cf.mjs",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-005",
+      "date": "2026-12-26",
+      "category": "layout-proof",
+      "symptom": "Starter preset line in Stanza crossed the 56px safe area at 34px on a 600px poster.",
+      "fix": "Run domain proof invariants against every starter preset in unit tests; size starter text to fit inside margins.",
+      "enforcedBy": "stanza/tests/unit/stanza.test.mjs",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-006",
+      "date": "2026-12-26",
+      "category": "queue-starvation",
+      "symptom": "Selecting the newest Research brief leaves older queued briefs unbuilt.",
+      "fix": "Select strictly via 'node scripts/hub.mjs next' (FIFO by desiredAction -> Building -> wave -> date).",
+      "enforcedBy": "scripts/hub.mjs:pickNextProject",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-007",
+      "date": "2026-12-26",
+      "category": "ci-secrets",
+      "symptom": "deploy.yml fails when CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secrets are not yet configured on a newly created repo.",
+      "fix": "Keep deploy.yml fail-closed (never fake green); deploy live via authenticated local wrangler CLI until secrets are added.",
+      "enforcedBy": "atelierkit/.github/workflows/deploy.yml",
+      "occurrences": 3,
+      "status": "open-secret"
+    },
+    {
+      "id": "L-008",
+      "date": "2026-12-26",
+      "category": "e2e-accessibility",
+      "symptom": "Unit-only checks miss mobile horizontal overflow, keyboard focus traps, and WCAG 2.2 AA violations.",
+      "fix": "Include Playwright E2E (390x844, 820x1180, 1440x900) + axe-core + 'i' popover Escape test + reduced-motion logo check in atelierkit and every app.",
+      "enforcedBy": "tests/e2e/app.spec.mjs + .github/workflows/ci.yml",
+      "occurrences": 1,
+      "status": "mitigated"
+    }
+  ]
+}
