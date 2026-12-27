@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-27T01:28:38Z",
+  "updatedAt": "2026-12-27T02:10:14Z",
   "builds": [
     {
       "timestamp": "2026-12-26T23:41:18Z",
@@ -99,6 +99,51 @@
       "liveUrl": "https://torque.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://torque.maxinfeld-artshow.workers.dev/mcp",
       "ciUrl": "https://github.com/maximusmaximus/torque/actions/runs/52038012279",
+      "lessonsLogged": []
+    },
+    {
+      "timestamp": "2026-12-27T02:10:14Z",
+      "project": "plinth",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 1,
+      "bundleKbGz": 6.32,
+      "repoUrl": "https://github.com/maximusmaximus/plinth",
+      "pagesUrl": "https://maximusmaximus.github.io/plinth/",
+      "liveUrl": "https://plinth.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://plinth.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/plinth/actions/runs/52042360203",
+      "lessonsLogged": []
+    },
+    {
+      "timestamp": "2026-12-27T02:10:14Z",
+      "project": "maquette",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 1,
+      "bundleKbGz": 5.78,
+      "repoUrl": "https://github.com/maximusmaximus/maquette",
+      "pagesUrl": "https://maximusmaximus.github.io/maquette/",
+      "liveUrl": "https://maquette.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://maquette.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/maquette/actions/runs/52042375376",
+      "lessonsLogged": []
+    },
+    {
+      "timestamp": "2026-12-27T02:10:14Z",
+      "project": "plume",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 1,
+      "bundleKbGz": 5.47,
+      "repoUrl": "https://github.com/maximusmaximus/plume",
+      "pagesUrl": "https://maximusmaximus.github.io/plume/",
+      "liveUrl": "https://plume.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://plume.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/plume/actions/runs/52042393562",
       "lessonsLogged": []
     }
   ]
