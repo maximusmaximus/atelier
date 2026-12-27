@@ -34,16 +34,35 @@ Owning reference for building, deploying, and monitoring Atelier apps across Git
 | --- | --- | --- |
 | `ci.yml` | push / PR | lint, typecheck, unit tests, bundle budget (`≤ 200 KB` gz), MCP contract test, Playwright E2E (3 viewports + axe AA + `"i"` rule + reduced motion), hygiene scan |
 | `pages.yml` | push to `main` / manual | Static build → artifact wait + retry deploy → live HTTP 200 check |
-| `deploy.yml` | PR (`staging`) / `main` (`production`) | Requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secrets; fails explicitly if missing, deploys via Wrangler, then runs `scripts/smoke.mjs` |
-| `sync-hub.yml` | after `deploy.yml` / `pages.yml` | Optional `repository_dispatch` back to `atelier` when `ATELIER_HUB_TOKEN` secret is set (falls back to daily `monitor.yml`) |
+| `deploy.yml` | PR (`staging`, non-fork only) / `main` (`production`) | Requires `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secrets (checked via `env:`); fails closed if missing, then deploys via Wrangler |
+| `sync-hub.yml` | after `CI` / `Deploy GitHub Pages` | Optional `repository_dispatch` back to `atelier` when `ATELIER_HUB_TOKEN` secret is set (falls back to daily `monitor.yml`) |
 
 ## 5. Secrets Matrix (Names Only — Zero Values Committed)
 
 | Scope | Secret / Var | Required? | Purpose |
 | --- | --- | --- | --- |
-| App repo | `CLOUDFLARE_API_TOKEN` | For CI auto-deploy | Scoped Cloudflare Workers / D1 / R2 / KV deploy token (local `wrangler` OAuth works as manual fallback) |
-| App repo | `CLOUDFLARE_ACCOUNT_ID` | For CI auto-deploy | Target Cloudflare account ID |
-| App repo | `ATELIER_HUB_TOKEN` | Optional | Fine-grained PAT (`atelier` `contents:write`) for instant `repository_dispatch` hub updates |
-| Worker runtime | `GOOGLE_CLIENT_ID` | Optional (cloud save) | Google Identity Services ID token verification |
-| Worker runtime | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Optional (public write guard) | Turnstile verification on anonymous browser writes |
-| Worker runtime | `AGENT_WRITE_TOKEN` | Optional (agent writes) | Scoped Bearer token for authenticated MCP cloud writes |
+| Hub repo (`atelier`) | `HERMESRA_BOT_TOKEN` | Yes (alerts) | Telegram Bot API token for `@hermesra_bot` daily digests, `Live` completion cards, and `Degraded` alerts |
+| Hub repo (`atelier`) | `HERMESRA_CHAT_ID` | Yes (alerts) | Target Telegram chat ID for `@hermesra_bot` notifications |
+| Worker + template repos (11) | `CLOUDFLARE_ACCOUNT_ID` | For CI auto-deploy | Target Cloudflare account ID |
+| Worker + template repos (11) | `CLOUDFLARE_API_TOKEN` | For CI auto-deploy | Scoped Cloudflare Workers / D1 / R2 / KV deploy token (never copy an expiring Wrangler OAuth token) |
+| App + template repos (10) | `ATELIER_HUB_TOKEN` | Optional | Fine-grained PAT (`atelier` `contents:write`) for instant `repository_dispatch` hub updates |
+| Live Worker runtime (9) | `GOOGLE_CLIENT_ID` | Optional (cloud save) | Google Identity Services ID token verification (`/api/v1/auth/verify` returns `501` while unset) |
+| Live Worker runtime (9) | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Optional (public write guard) | Turnstile verification on anonymous browser writes |
+| Live Worker runtime (9) | `AGENT_WRITE_TOKEN` | Optional (agent writes) | Scoped Bearer token for authenticated MCP cloud writes |
+
+### Per-Repository Status Snapshot (2026-12-27 UTC, Names Only)
+
+| Repo | `HERMESRA_*` | `CLOUDFLARE_ACCOUNT_ID` | `CLOUDFLARE_API_TOKEN` | `ATELIER_HUB_TOKEN` | Runtime Auth (`GOOGLE_CLIENT_ID` / `TURNSTILE_SECRET_KEY`) |
+| --- | --- | --- | --- | --- | --- |
+| `atelier` (hub) | Configured | n/a | n/a | n/a | n/a |
+| `atelierhub` | n/a | Configured | Pending | n/a | n/a (read-only) |
+| `atelierkit` (template) | n/a | Configured | Pending | Optional | n/a (template) |
+| `stanza` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `quarto` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `tessera` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `vivarium` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `cadence` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `torque` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `plinth` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `maquette` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
+| `plume` | n/a | Configured | Pending | Optional | Optional (`501` baseline) |
