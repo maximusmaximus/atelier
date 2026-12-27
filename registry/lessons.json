@@ -107,7 +107,7 @@
       "date": "2026-12-27",
       "category": "wcag-contrast",
       "symptom": "Light-mode accent links, green Pass badges (#22c55e), and dark-on-terracotta primary buttons failed axe WCAG 2.2 AA 4.5:1 contrast.",
-      "fix": "Define separate high-contrast light-mode tokens (--ok:#15803d, --warn:#b45309, darkened --accent, --btn-fg:#ffffff) verified by axe-core.",
+      "fix": "Define separate high-contrast light-mode tokens (--ok:#166534, --warn:#92400e, darkened --accent, --btn-fg:#ffffff) verified by axe-core.",
       "enforcedBy": "tests/e2e/app.spec.mjs",
       "occurrences": 1,
       "status": "mitigated"
