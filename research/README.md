@@ -33,3 +33,4 @@ research/2026-12-18-example.md
 | 2026-12-24 | Torque | [2026-12-24-torque.md](2026-12-24-torque.md) | [firing-order](https://github.com/Meenic/firing-order), [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor) |
 | 2026-12-25 | Maquette | [2026-12-25-maquette.md](2026-12-25-maquette.md) | [PixRenderer](https://github.com/Enderfga/PixRenderer), [ai-ugc-realism-skill](https://github.com/ESRHENG/ai-ugc-realism-skill) |
 | 2026-12-26 | Plume | [2026-12-26-plume.md](2026-12-26-plume.md) | [mesh-2-hair](https://github.com/vibegameengine/mesh-2-hair), [localdive](https://github.com/EschatiaLabs/localdive), [matter](https://github.com/current/matter) |
+| 2026-12-27 | Sway | [2026-12-27-sway.md](2026-12-27-sway.md) | [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft), [live2d-from-image](https://github.com/shino369/live2d-from-image), [swingverse](https://github.com/earthtojake/swingverse) |

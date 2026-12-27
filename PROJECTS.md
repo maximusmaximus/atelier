@@ -9,7 +9,7 @@ Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelie
 
 | Total | Live | Building | Queued | Research | Degraded | Paused | Archived |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 10 | 9 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ## States
 
@@ -36,6 +36,7 @@ Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelie
 | 2026-12-24 | Torque | [research/2026-12-24-torque.md](research/2026-12-24-torque.md) | [firing-order](https://github.com/Meenic/firing-order), [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor) | [repo](https://github.com/maximusmaximus/torque) | [Live](https://torque.maxinfeld-artshow.workers.dev) · [Pages](https://maximusmaximus.github.io/torque/) · [MCP](https://torque.maxinfeld-artshow.workers.dev/mcp) · [llms.txt](https://torque.maxinfeld-artshow.workers.dev/llms.txt) | [CI](https://github.com/maximusmaximus/torque/actions/runs/52038012279) | `gemini-helium-xhigh` | `Live` |
 | 2026-12-25 | Maquette | [research/2026-12-25-maquette.md](research/2026-12-25-maquette.md) | [PixRenderer](https://github.com/Enderfga/PixRenderer), [ai-ugc-realism-skill](https://github.com/ESRHENG/ai-ugc-realism-skill) | [repo](https://github.com/maximusmaximus/maquette) | [Live](https://maquette.maxinfeld-artshow.workers.dev) · [Pages](https://maximusmaximus.github.io/maquette/) · [MCP](https://maquette.maxinfeld-artshow.workers.dev/mcp) · [llms.txt](https://maquette.maxinfeld-artshow.workers.dev/llms.txt) | [CI](https://github.com/maximusmaximus/maquette/actions/runs/52042375376) | `gemini-helium-xhigh` | `Live` |
 | 2026-12-26 | Plume | [research/2026-12-26-plume.md](research/2026-12-26-plume.md) | [mesh-2-hair](https://github.com/vibegameengine/mesh-2-hair), [localdive](https://github.com/EschatiaLabs/localdive), [matter](https://github.com/current/matter) | [repo](https://github.com/maximusmaximus/plume) | [Live](https://plume.maxinfeld-artshow.workers.dev) · [Pages](https://maximusmaximus.github.io/plume/) · [MCP](https://plume.maxinfeld-artshow.workers.dev/mcp) · [llms.txt](https://plume.maxinfeld-artshow.workers.dev/llms.txt) | [CI](https://github.com/maximusmaximus/plume/actions/runs/52042393562) | `gemini-helium-xhigh` | `Live` |
+| 2026-12-27 | Sway | [research/2026-12-27-sway.md](research/2026-12-27-sway.md) | [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft), [live2d-from-image](https://github.com/shino369/live2d-from-image), [swingverse](https://github.com/earthtojake/swingverse) | — | — | — | — | `Research` (build) |
 
 ## Managing State From This Repo
 

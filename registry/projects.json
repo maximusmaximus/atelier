@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-27T02:10:14Z",
+  "updatedAt": "2026-12-27T18:11:30Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -328,6 +328,44 @@
       "matrixWeek": "2026-W52",
       "lastVerified": "2026-12-27T02:10:14Z",
       "notes": "Wave 3 Live. FTL-XPBD strands + brushes + voice parser, D1/R2/KV/DO true, 3/3 unit, 4/4 E2E+axe, 5.47 KB gz, 6/6 smoke PASS."
+    },
+    {
+      "date": "2026-12-27",
+      "project": "sway",
+      "title": "Sway",
+      "summary": "Pixel-puppet performance stage with paper-doll outfits, layered sway rigs, and rope swings through a painted sunset city.",
+      "brief": "research/2026-12-27-sway.md",
+      "inspiredBy": [
+        {
+          "name": "nb3-pixel-character-craft",
+          "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+          "license": "CC0-1.0 + MIT"
+        },
+        {
+          "name": "live2d-from-image",
+          "url": "https://github.com/shino369/live2d-from-image",
+          "license": "MIT"
+        },
+        {
+          "name": "swingverse",
+          "url": "https://github.com/earthtojake/swingverse",
+          "license": "MIT"
+        }
+      ],
+      "wave": 1,
+      "state": "Research",
+      "desiredAction": "build",
+      "repoUrl": null,
+      "pagesUrl": null,
+      "liveUrl": null,
+      "mcpUrl": null,
+      "llmsUrl": null,
+      "ciUrl": null,
+      "smokePath": "/s/starter",
+      "buildModel": null,
+      "matrixWeek": null,
+      "lastVerified": null,
+      "notes": "Auto-discovered from research/ and queued for build."
     }
   ]
 }
