@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-26T23:57:25Z",
+  "updatedAt": "2026-12-27T00:07:50Z",
   "lessons": [
     {
       "id": "L-001",
@@ -89,6 +89,36 @@
       "symptom": "Playwright reuseExistingServer=true silently attached to an unrelated Vite preview server on port 4173.",
       "fix": "Always set reuseExistingServer: false and a dedicated per-app port (4181+) in playwright.config.mjs.",
       "enforcedBy": "playwright.config.mjs",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-010",
+      "date": "2026-12-27",
+      "category": "e2e-windows",
+      "symptom": "npx vite preview stays alive as a grandchild process under Playwright on Windows, hanging task exit after all tests pass.",
+      "fix": "Serve dist/ in-process via node:http on ephemeral port 0 inside tests/e2e/app.spec.mjs beforeAll/afterAll (no webServer child process).",
+      "enforcedBy": "scripts/serve-dist.mjs + playwright.config.mjs",
+      "occurrences": 2,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-011",
+      "date": "2026-12-27",
+      "category": "wcag-contrast",
+      "symptom": "Light-mode accent links, green Pass badges (#22c55e), and dark-on-terracotta primary buttons failed axe WCAG 2.2 AA 4.5:1 contrast.",
+      "fix": "Define separate high-contrast light-mode tokens (--ok:#15803d, --warn:#b45309, darkened --accent, --btn-fg:#ffffff) verified by axe-core.",
+      "enforcedBy": "tests/e2e/app.spec.mjs",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-012",
+      "date": "2026-12-27",
+      "category": "cloudflare-wrangler",
+      "symptom": "env.production did not inherit top-level durable_objects bindings (healthz reported do:false).",
+      "fix": "Declare d1_databases, r2_buckets, kv_namespaces, and durable_objects explicitly inside env.production in wrangler.jsonc and assert bindings in /healthz.",
+      "enforcedBy": "wrangler.jsonc + /healthz",
       "occurrences": 1,
       "status": "mitigated"
     }

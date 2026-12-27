@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-26T23:51:29Z",
+  "updatedAt": "2026-12-27T00:07:50Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -31,19 +31,19 @@
         }
       ],
       "wave": 1,
-      "state": "Queued",
-      "desiredAction": "build",
-      "repoUrl": null,
-      "pagesUrl": null,
-      "liveUrl": null,
-      "mcpUrl": null,
-      "llmsUrl": null,
-      "ciUrl": null,
+      "state": "Live",
+      "desiredAction": "none",
+      "repoUrl": "https://github.com/maximusmaximus/tessera",
+      "pagesUrl": "https://maximusmaximus.github.io/tessera/",
+      "liveUrl": "https://tessera.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://tessera.maxinfeld-artshow.workers.dev/mcp",
+      "llmsUrl": "https://tessera.maxinfeld-artshow.workers.dev/llms.txt",
+      "ciUrl": "https://github.com/maximusmaximus/tessera/actions/runs/52029110761",
       "smokePath": "/s/starter",
-      "buildModel": null,
-      "matrixWeek": null,
-      "lastVerified": null,
-      "notes": "Queued after Wave 1 pilot (stanza, quarto)."
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "lastVerified": "2026-12-27T00:07:50Z",
+      "notes": "Live (D1/R2/KV/DO bound, E2E+axe green, Node 24 CI, 8 MCP tools). Optional: CF CI token, Google OAuth, Turnstile."
     },
     {
       "date": "2026-12-19",
@@ -76,12 +76,12 @@
       "liveUrl": "https://quarto.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://quarto.maxinfeld-artshow.workers.dev/mcp",
       "llmsUrl": "https://quarto.maxinfeld-artshow.workers.dev/llms.txt",
-      "ciUrl": "https://github.com/maximusmaximus/quarto/actions/runs/52026451994",
+      "ciUrl": "https://github.com/maximusmaximus/quarto/actions/runs/52029015742",
       "smokePath": "/s/starter",
       "buildModel": "gemini-helium-xhigh",
       "matrixWeek": "2026-W52",
-      "lastVerified": "2026-12-26T23:42:36Z",
-      "notes": "Live pilot verified (CI green, GH Pages 200, Worker 6/6 smoke, 8 MCP tools). Optional: add CLOUDFLARE_API_TOKEN/ACCOUNT_ID for GHA auto-deploy, Google OAuth & Turnstile."
+      "lastVerified": "2026-12-27T00:07:50Z",
+      "notes": "Live (D1/R2/KV/DO bound, E2E+axe green, Node 24 CI, 8 MCP tools). Optional: CF CI token, Google OAuth, Turnstile."
     },
     {
       "date": "2026-12-20",
@@ -114,12 +114,12 @@
       "liveUrl": "https://stanza.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://stanza.maxinfeld-artshow.workers.dev/mcp",
       "llmsUrl": "https://stanza.maxinfeld-artshow.workers.dev/llms.txt",
-      "ciUrl": "https://github.com/maximusmaximus/stanza/actions/runs/52026414761",
+      "ciUrl": "https://github.com/maximusmaximus/stanza/actions/runs/52029074654",
       "smokePath": "/s/starter",
       "buildModel": "gemini-helium-xhigh",
       "matrixWeek": "2026-W52",
-      "lastVerified": "2026-12-26T23:42:36Z",
-      "notes": "Live pilot verified (CI green, GH Pages 200, Worker 6/6 smoke, 8 MCP tools). Optional: add CLOUDFLARE_API_TOKEN/ACCOUNT_ID for GHA auto-deploy, Google OAuth & Turnstile."
+      "lastVerified": "2026-12-27T00:07:50Z",
+      "notes": "Live (D1/R2/KV/DO bound, E2E+axe green, Node 24 CI, 8 MCP tools). Optional: CF CI token, Google OAuth, Turnstile."
     },
     {
       "date": "2026-12-21",

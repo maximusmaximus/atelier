@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-26T23:51:00Z",
+  "updatedAt": "2026-12-27T00:07:50Z",
   "builds": [
     {
       "timestamp": "2026-12-26T23:41:18Z",
@@ -15,7 +15,9 @@
       "liveUrl": "https://stanza.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://stanza.maxinfeld-artshow.workers.dev/mcp",
       "ciUrl": "https://github.com/maximusmaximus/stanza/actions/runs/52026414761",
-      "lessonsLogged": ["L-005"]
+      "lessonsLogged": [
+        "L-005"
+      ]
     },
     {
       "timestamp": "2026-12-26T23:41:39Z",
@@ -31,6 +33,26 @@
       "mcpUrl": "https://quarto.maxinfeld-artshow.workers.dev/mcp",
       "ciUrl": "https://github.com/maximusmaximus/quarto/actions/runs/52026451994",
       "lessonsLogged": []
+    },
+    {
+      "timestamp": "2026-12-27T00:07:50Z",
+      "project": "tessera",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 2,
+      "bundleKbGz": 3.47,
+      "repoUrl": "https://github.com/maximusmaximus/tessera",
+      "pagesUrl": "https://maximusmaximus.github.io/tessera/",
+      "liveUrl": "https://tessera.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://tessera.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/tessera/actions/runs/52029110761",
+      "lessonsLogged": [
+        "L-009",
+        "L-010",
+        "L-011",
+        "L-012"
+      ]
     }
   ]
 }
