@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-27T00:07:50Z",
+  "updatedAt": "2026-12-27T00:37:53Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -173,19 +173,19 @@
         }
       ],
       "wave": 2,
-      "state": "Queued",
-      "desiredAction": "build",
-      "repoUrl": null,
-      "pagesUrl": null,
-      "liveUrl": null,
-      "mcpUrl": null,
-      "llmsUrl": null,
-      "ciUrl": null,
+      "state": "Live",
+      "desiredAction": "none",
+      "repoUrl": "https://github.com/maximusmaximus/vivarium",
+      "pagesUrl": "https://maximusmaximus.github.io/vivarium/",
+      "liveUrl": "https://vivarium.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://vivarium.maxinfeld-artshow.workers.dev/mcp",
+      "llmsUrl": "https://vivarium.maxinfeld-artshow.workers.dev/llms.txt",
+      "ciUrl": "https://github.com/maximusmaximus/vivarium/actions/runs/52032434027",
       "smokePath": "/s/starter",
-      "buildModel": null,
-      "matrixWeek": null,
-      "lastVerified": null,
-      "notes": "Wave 2 (Audio/Kinetic); includes Durable Object pairing rooms per SENS-4..5."
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "lastVerified": "2026-12-27T00:37:53Z",
+      "notes": "Wave 2 Live. D1/R2/KV/DO verified (db:true r2:true kv:true do:true), 4/4 unit, 4/4 E2E+axe, 10.75 KB gz, 6/6 smoke PASS."
     },
     {
       "date": "2026-12-23",

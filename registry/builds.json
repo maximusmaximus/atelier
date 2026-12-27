@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-27T00:07:50Z",
+  "updatedAt": "2026-12-27T00:37:54Z",
   "builds": [
     {
       "timestamp": "2026-12-26T23:41:18Z",
@@ -52,6 +52,23 @@
         "L-010",
         "L-011",
         "L-012"
+      ]
+    },
+    {
+      "timestamp": "2026-12-27T00:37:54Z",
+      "project": "vivarium",
+      "status": "Live",
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "attempts": 1,
+      "bundleKbGz": 10.75,
+      "repoUrl": "https://github.com/maximusmaximus/vivarium",
+      "pagesUrl": "https://maximusmaximus.github.io/vivarium/",
+      "liveUrl": "https://vivarium.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://vivarium.maxinfeld-artshow.workers.dev/mcp",
+      "ciUrl": "https://github.com/maximusmaximus/vivarium/actions/runs/52032434027",
+      "lessonsLogged": [
+        "L-013"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-27T00:07:50Z",
+  "updatedAt": "2026-12-27T00:37:54Z",
   "lessons": [
     {
       "id": "L-001",
@@ -119,6 +119,16 @@
       "symptom": "env.production did not inherit top-level durable_objects bindings (healthz reported do:false).",
       "fix": "Declare d1_databases, r2_buckets, kv_namespaces, and durable_objects explicitly inside env.production in wrangler.jsonc and assert bindings in /healthz.",
       "enforcedBy": "wrangler.jsonc + /healthz",
+      "occurrences": 1,
+      "status": "mitigated"
+    },
+    {
+      "id": "L-013",
+      "date": "2026-12-27",
+      "category": "cloudflare-edge",
+      "symptom": "First HTTP request immediately after wrangler deploy returned CF error 1042 / 404 before edge propagation finished.",
+      "fix": "Wait ~5s or retry once in smoke verification immediately after deploying a brand-new Worker subdomain.",
+      "enforcedBy": "docs/lessons-learned.md",
       "occurrences": 1,
       "status": "mitigated"
     }
