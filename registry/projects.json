@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-27T01:22:20Z",
+  "updatedAt": "2026-12-27T01:28:38Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -244,19 +244,19 @@
         }
       ],
       "wave": 2,
-      "state": "Queued",
-      "desiredAction": "build",
-      "repoUrl": null,
-      "pagesUrl": null,
-      "liveUrl": null,
-      "mcpUrl": null,
-      "llmsUrl": null,
-      "ciUrl": null,
+      "state": "Live",
+      "desiredAction": "none",
+      "repoUrl": "https://github.com/maximusmaximus/torque",
+      "pagesUrl": "https://maximusmaximus.github.io/torque/",
+      "liveUrl": "https://torque.maxinfeld-artshow.workers.dev",
+      "mcpUrl": "https://torque.maxinfeld-artshow.workers.dev/mcp",
+      "llmsUrl": "https://torque.maxinfeld-artshow.workers.dev/llms.txt",
+      "ciUrl": "https://github.com/maximusmaximus/torque/actions/runs/52038012279",
       "smokePath": "/s/starter",
-      "buildModel": null,
-      "matrixWeek": null,
-      "lastVerified": null,
-      "notes": "Wave 2 (Audio/Kinetic)."
+      "buildModel": "gemini-helium-xhigh",
+      "matrixWeek": "2026-W52",
+      "lastVerified": "2026-12-27T01:28:38Z",
+      "notes": "Wave 2 Live. D1/R2/KV/DO verified (db:true r2:true kv:true do:true), 4/4 unit (48kHz WAV), 4/4 E2E+axe, 7.71 KB gz, 6/6 smoke PASS."
     },
     {
       "date": "2026-12-25",

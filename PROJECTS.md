@@ -9,7 +9,7 @@ Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelie
 
 | Total | Live | Building | Queued | Research | Degraded | Paused | Archived |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 9 | 5 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 9 | 6 | 0 | 3 | 0 | 0 | 0 | 0 |
 
 ## States
 
@@ -33,7 +33,7 @@ Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelie
 | 2026-12-21 | Plinth | [research/2026-12-21-plinth.md](research/2026-12-21-plinth.md) | [bob](https://github.com/Bndrwe/bob), [pretrain-index](https://github.com/Sudhendra/pretrain-index) | — | — | — | — | `Queued` (build) |
 | 2026-12-22 | Vivarium | [research/2026-12-22-vivarium.md](research/2026-12-22-vivarium.md) | [Project-Genesis](https://github.com/musadosmeme/Project-Genesis), [developer-spotlight](https://github.com/OpenSourceAds/developer-spotlight) | [repo](https://github.com/maximusmaximus/vivarium) | [Live](https://vivarium.maxinfeld-artshow.workers.dev) · [Pages](https://maximusmaximus.github.io/vivarium/) · [MCP](https://vivarium.maxinfeld-artshow.workers.dev/mcp) · [llms.txt](https://vivarium.maxinfeld-artshow.workers.dev/llms.txt) | [CI](https://github.com/maximusmaximus/vivarium/actions/runs/52032434027) | `gemini-helium-xhigh` | `Live` |
 | 2026-12-23 | Cadence | [research/2026-12-23-cadence.md](research/2026-12-23-cadence.md) | [slopsans](https://github.com/context-dot-dev/slopsans), [Harmonic-Reasoning](https://github.com/houlong-xiong/Harmonic-Reasoning), [UMI-GT](https://github.com/Xin200203/UMI-GT) | [repo](https://github.com/maximusmaximus/cadence) | [Live](https://cadence.maxinfeld-artshow.workers.dev) · [Pages](https://maximusmaximus.github.io/cadence/) · [MCP](https://cadence.maxinfeld-artshow.workers.dev/mcp) · [llms.txt](https://cadence.maxinfeld-artshow.workers.dev/llms.txt) | [CI](https://github.com/maximusmaximus/cadence/actions/runs/52037281555) | `gemini-helium-xhigh` | `Live` |
-| 2026-12-24 | Torque | [research/2026-12-24-torque.md](research/2026-12-24-torque.md) | [firing-order](https://github.com/Meenic/firing-order), [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor) | — | — | — | — | `Queued` (build) |
+| 2026-12-24 | Torque | [research/2026-12-24-torque.md](research/2026-12-24-torque.md) | [firing-order](https://github.com/Meenic/firing-order), [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor) | [repo](https://github.com/maximusmaximus/torque) | [Live](https://torque.maxinfeld-artshow.workers.dev) · [Pages](https://maximusmaximus.github.io/torque/) · [MCP](https://torque.maxinfeld-artshow.workers.dev/mcp) · [llms.txt](https://torque.maxinfeld-artshow.workers.dev/llms.txt) | [CI](https://github.com/maximusmaximus/torque/actions/runs/52038012279) | `gemini-helium-xhigh` | `Live` |
 | 2026-12-25 | Maquette | [research/2026-12-25-maquette.md](research/2026-12-25-maquette.md) | [PixRenderer](https://github.com/Enderfga/PixRenderer), [ai-ugc-realism-skill](https://github.com/ESRHENG/ai-ugc-realism-skill) | — | — | — | — | `Queued` (build) |
 | 2026-12-26 | Plume | [research/2026-12-26-plume.md](research/2026-12-26-plume.md) | [mesh-2-hair](https://github.com/vibegameengine/mesh-2-hair), [localdive](https://github.com/EschatiaLabs/localdive), [matter](https://github.com/current/matter) | — | — | — | — | `Queued` (build) |
 

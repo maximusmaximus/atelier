@@ -411,6 +411,11 @@ function main() {
   }
 
   if (cmd === "set") {
+    const before = JSON.stringify({
+      hubWorkerUrl: data.hubWorkerUrl ?? null,
+      hubMcpUrl: data.hubMcpUrl ?? null,
+      projects: data.projects,
+    });
     if (args.hubWorkerUrl !== undefined) data.hubWorkerUrl = args.hubWorkerUrl === "null" ? null : String(args.hubWorkerUrl);
     if (args.hubMcpUrl !== undefined) data.hubMcpUrl = args.hubMcpUrl === "null" ? null : String(args.hubMcpUrl);
     if (args.project) {
@@ -441,6 +446,21 @@ function main() {
         }
       }
     }
+    const after = JSON.stringify({
+      hubWorkerUrl: data.hubWorkerUrl ?? null,
+      hubMcpUrl: data.hubMcpUrl ?? null,
+      projects: data.projects,
+    });
+    if (before === after) {
+      const errors = validateRegistry(data);
+      if (errors.length) {
+        console.error(`Validation failed (${errors.length}):`);
+        for (const e of errors) console.error(`  - ${e}`);
+        process.exit(1);
+      }
+      console.log(JSON.stringify({ ok: true, project: args.project || "hub", changed: false }));
+      return;
+    }
     saveRegistry(data);
     writeFileSync(PROJECTS_MD_PATH, renderProjectsMarkdown(data), "utf8");
     const errors = validateRegistry(data);
@@ -449,7 +469,7 @@ function main() {
       for (const e of errors) console.error(`  - ${e}`);
       process.exit(1);
     }
-    console.log(JSON.stringify({ ok: true, project: args.project || "hub" }));
+    console.log(JSON.stringify({ ok: true, project: args.project || "hub", changed: true }));
     return;
   }
 
