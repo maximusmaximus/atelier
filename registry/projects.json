@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-27T18:11:30Z",
+  "updatedAt": "2026-12-28T18:09:47Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -350,6 +350,39 @@
           "name": "swingverse",
           "url": "https://github.com/earthtojake/swingverse",
           "license": "MIT"
+        }
+      ],
+      "wave": 1,
+      "state": "Research",
+      "desiredAction": "build",
+      "repoUrl": null,
+      "pagesUrl": null,
+      "liveUrl": null,
+      "mcpUrl": null,
+      "llmsUrl": null,
+      "ciUrl": null,
+      "smokePath": "/s/starter",
+      "buildModel": null,
+      "matrixWeek": null,
+      "lastVerified": null,
+      "notes": "Auto-discovered from research/ and queued for build."
+    },
+    {
+      "date": "2026-12-28",
+      "project": "reel",
+      "title": "Reel",
+      "summary": "Reel is a browser-local character film studio where anyone builds a stylized anime character entirely from editable numbers, then directs that character through",
+      "brief": "research/2026-12-28-reel.md",
+      "inspiredBy": [
+        {
+          "name": "bloodshot",
+          "url": "https://github.com/anomalyco/bloodshot",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "anime-pilot",
+          "url": "https://github.com/andrewtdiz/anime-pilot",
+          "license": "MIT License (MIT), except its `prompt/` reference pictures"
         }
       ],
       "wave": 1,
