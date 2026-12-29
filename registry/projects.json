@@ -399,6 +399,44 @@
       "matrixWeek": null,
       "lastVerified": null,
       "notes": "Auto-discovered from research/ and queued for build."
+    },
+    {
+      "date": "2026-12-29",
+      "project": "glade",
+      "title": "Glade",
+      "summary": "Glade is a browser-local landscape studio where anyone grows a stylized, painterly meadow entirely from editable numbers, then sets its weather, light, and sound and film",
+      "brief": "research/2026-12-29-glade.md",
+      "inspiredBy": [
+        {
+          "name": "anime-meadow",
+          "url": "https://github.com/andrewtdiz/anime-meadow",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "Overclock.js",
+          "url": "https://github.com/Cookiebubba/Overclock.js",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "better-microcopy",
+          "url": "https://github.com/rileycx/better-microcopy",
+          "license": "BSD Zero Clause License (0BSD)"
+        }
+      ],
+      "wave": 1,
+      "state": "Research",
+      "desiredAction": "build",
+      "repoUrl": null,
+      "pagesUrl": null,
+      "liveUrl": null,
+      "mcpUrl": null,
+      "llmsUrl": null,
+      "ciUrl": null,
+      "smokePath": "/s/starter",
+      "buildModel": null,
+      "matrixWeek": null,
+      "lastVerified": null,
+      "notes": "Auto-discovered from research/ and queued for build."
     }
   ]
 }
