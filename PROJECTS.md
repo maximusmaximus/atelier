@@ -9,7 +9,7 @@ Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelie
 
 | Total | Live | Building | Queued | Research | Degraded | Paused | Archived |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 12 | 9 | 0 | 0 | 3 | 0 | 0 | 0 |
+| 13 | 9 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 ## States
 
@@ -39,6 +39,7 @@ Infrastructure: [Template (atelierkit)](https://github.com/maximusmaximus/atelie
 | 2026-12-27 | Sway | [research/2026-12-27-sway.md](research/2026-12-27-sway.md) | [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft), [live2d-from-image](https://github.com/shino369/live2d-from-image), [swingverse](https://github.com/earthtojake/swingverse) | — | — | — | — | `Research` (build) |
 | 2026-12-28 | Reel | [research/2026-12-28-reel.md](research/2026-12-28-reel.md) | [bloodshot](https://github.com/anomalyco/bloodshot), [anime-pilot](https://github.com/andrewtdiz/anime-pilot) | — | — | — | — | `Research` (build) |
 | 2026-12-29 | Glade | [research/2026-12-29-glade.md](research/2026-12-29-glade.md) | [anime-meadow](https://github.com/andrewtdiz/anime-meadow), [Overclock.js](https://github.com/Cookiebubba/Overclock.js), [better-microcopy](https://github.com/rileycx/better-microcopy) | — | — | — | — | `Research` (build) |
+| 2026-12-30 | Hone | [research/2026-12-30-hone.md](research/2026-12-30-hone.md) | [smear](https://github.com/alecharmon/smear), [unslop-ui](https://github.com/una/unslop-ui) | — | — | — | — | `Research` (build) |
 
 ## Managing State From This Repo
 

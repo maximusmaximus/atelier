@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-28T18:09:47Z",
+  "updatedAt": "2026-12-30T18:02:48Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -421,6 +421,39 @@
           "name": "better-microcopy",
           "url": "https://github.com/rileycx/better-microcopy",
           "license": "BSD Zero Clause License (0BSD)"
+        }
+      ],
+      "wave": 1,
+      "state": "Research",
+      "desiredAction": "build",
+      "repoUrl": null,
+      "pagesUrl": null,
+      "liveUrl": null,
+      "mcpUrl": null,
+      "llmsUrl": null,
+      "ciUrl": null,
+      "smokePath": "/s/starter",
+      "buildModel": null,
+      "matrixWeek": null,
+      "lastVerified": null,
+      "notes": "Auto-discovered from research/ and queued for build."
+    },
+    {
+      "date": "2026-12-30",
+      "project": "hone",
+      "title": "Hone",
+      "summary": "Hone is a browser studio that turns video clips, photos, and sounds into animated title films and moving posters.",
+      "brief": "research/2026-12-30-hone.md",
+      "inspiredBy": [
+        {
+          "name": "smear",
+          "url": "https://github.com/alecharmon/smear",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "unslop-ui",
+          "url": "https://github.com/una/unslop-ui",
+          "license": "MIT License (MIT)"
         }
       ],
       "wave": 1,
