@@ -37,3 +37,4 @@ research/2026-12-18-example.md
 | 2026-12-28 | Reel | [2026-12-28-reel.md](2026-12-28-reel.md) | [bloodshot](https://github.com/anomalyco/bloodshot), [anime-pilot](https://github.com/andrewtdiz/anime-pilot) |
 | 2026-12-29 | Glade | [2026-12-29-glade.md](2026-12-29-glade.md) | [anime-meadow](https://github.com/andrewtdiz/anime-meadow), [Overclock.js](https://github.com/Cookiebubba/Overclock.js), [better-microcopy](https://github.com/rileycx/better-microcopy) |
 | 2026-12-30 | Hone | [2026-12-30-hone.md](2026-12-30-hone.md) | [smear](https://github.com/alecharmon/smear), [unslop-ui](https://github.com/una/unslop-ui) |
+| 2026-12-31 | Stroll | [2026-12-31-stroll.md](2026-12-31-stroll.md) | [wet-pixels](https://github.com/DeadInternetStudios/wet-pixels), [bloodlathe](https://github.com/Sstobo/bloodlathe) |

@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-30T18:02:48Z",
+  "updatedAt": "2026-12-31T18:18:40Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -453,6 +453,39 @@
         {
           "name": "unslop-ui",
           "url": "https://github.com/una/unslop-ui",
+          "license": "MIT License (MIT)"
+        }
+      ],
+      "wave": 1,
+      "state": "Research",
+      "desiredAction": "build",
+      "repoUrl": null,
+      "pagesUrl": null,
+      "liveUrl": null,
+      "mcpUrl": null,
+      "llmsUrl": null,
+      "ciUrl": null,
+      "smokePath": "/s/starter",
+      "buildModel": null,
+      "matrixWeek": null,
+      "lastVerified": null,
+      "notes": "Auto-discovered from research/ and queued for build."
+    },
+    {
+      "date": "2026-12-31",
+      "project": "stroll",
+      "title": "Stroll",
+      "summary": "Stroll is a browser studio that turns simple drawings into a parade of walking creatures in a pixel-art world.",
+      "brief": "research/2026-12-31-stroll.md",
+      "inspiredBy": [
+        {
+          "name": "wet-pixels",
+          "url": "https://github.com/DeadInternetStudios/wet-pixels",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "bloodlathe",
+          "url": "https://github.com/Sstobo/bloodlathe",
           "license": "MIT License (MIT)"
         }
       ],
