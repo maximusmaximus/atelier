@@ -5,7 +5,7 @@
   "hubRepo": "https://github.com/maximusmaximus/atelierhub",
   "hubWorkerUrl": "https://atelierhub.maxinfeld-artshow.workers.dev",
   "hubMcpUrl": "https://atelierhub.maxinfeld-artshow.workers.dev/mcp",
-  "updatedAt": "2026-12-31T18:18:40Z",
+  "updatedAt": "2027-01-01T18:13:39Z",
   "projects": [
     {
       "date": "2026-12-18",
@@ -38,7 +38,7 @@
       "liveUrl": "https://tessera.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://tessera.maxinfeld-artshow.workers.dev/mcp",
       "llmsUrl": "https://tessera.maxinfeld-artshow.workers.dev/llms.txt",
-      "ciUrl": "https://github.com/maximusmaximus/tessera/actions/runs/52029110761",
+      "ciUrl": "https://github.com/maximusmaximus/tessera/actions/runs/52031967302",
       "smokePath": "/s/starter",
       "buildModel": "gemini-helium-xhigh",
       "matrixWeek": "2026-W52",
@@ -76,7 +76,7 @@
       "liveUrl": "https://quarto.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://quarto.maxinfeld-artshow.workers.dev/mcp",
       "llmsUrl": "https://quarto.maxinfeld-artshow.workers.dev/llms.txt",
-      "ciUrl": "https://github.com/maximusmaximus/quarto/actions/runs/52029015742",
+      "ciUrl": "https://github.com/maximusmaximus/quarto/actions/runs/52031962159",
       "smokePath": "/s/starter",
       "buildModel": "gemini-helium-xhigh",
       "matrixWeek": "2026-W52",
@@ -114,7 +114,7 @@
       "liveUrl": "https://stanza.maxinfeld-artshow.workers.dev",
       "mcpUrl": "https://stanza.maxinfeld-artshow.workers.dev/mcp",
       "llmsUrl": "https://stanza.maxinfeld-artshow.workers.dev/llms.txt",
-      "ciUrl": "https://github.com/maximusmaximus/stanza/actions/runs/52029074654",
+      "ciUrl": "https://github.com/maximusmaximus/stanza/actions/runs/52031957476",
       "smokePath": "/s/starter",
       "buildModel": "gemini-helium-xhigh",
       "matrixWeek": "2026-W52",
@@ -486,6 +486,44 @@
         {
           "name": "bloodlathe",
           "url": "https://github.com/Sstobo/bloodlathe",
+          "license": "MIT License (MIT)"
+        }
+      ],
+      "wave": 1,
+      "state": "Research",
+      "desiredAction": "build",
+      "repoUrl": null,
+      "pagesUrl": null,
+      "liveUrl": null,
+      "mcpUrl": null,
+      "llmsUrl": null,
+      "ciUrl": null,
+      "smokePath": "/s/starter",
+      "buildModel": null,
+      "matrixWeek": null,
+      "lastVerified": null,
+      "notes": "Auto-discovered from research/ and queued for build."
+    },
+    {
+      "date": "2027-01-01",
+      "project": "nook",
+      "title": "Nook",
+      "summary": "Nook is a browser studio for building miniature illustrated rooms that play music.",
+      "brief": "research/2027-01-01-nook.md",
+      "inspiredBy": [
+        {
+          "name": "blood-sound",
+          "url": "https://github.com/anomalyco/blood-sound",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "token-meter",
+          "url": "https://github.com/RodolfoNavarro4251/token-meter",
+          "license": "MIT License (MIT)"
+        },
+        {
+          "name": "diff-sentinel",
+          "url": "https://github.com/RodolfoNavarro4251/diff-sentinel",
           "license": "MIT License (MIT)"
         }
       ],
